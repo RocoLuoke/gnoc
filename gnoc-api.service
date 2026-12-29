@@ -1,0 +1,25 @@
+[Unit]
+Description=GNOC v4 dashboard API (127.0.0.1:8787, tunnel/reverse-proxy only)
+After=network-online.target gnoc-collector.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gnoc
+Group=gnoc
+WorkingDirectory=/opt/gnoc
+EnvironmentFile=/etc/gnoc/gnoc.env
+ExecStart=/usr/bin/python3 /opt/gnoc/api.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/gnoc
+CapabilityBoundingSet=
+MemoryMax=256M
+CPUQuota=25%
+
+[Install]
+WantedBy=multi-user.target
